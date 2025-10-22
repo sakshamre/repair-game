@@ -1,7 +1,23 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "../lib/supabaseClient";
 import ContributionModal from "./ContributionModal";
+import Button from "./ui/Button";
+import Card from "./ui/Card";
+
+// Task normalization adapter
+const normalizeTask = (t) => ({
+  id: t.id ?? t.task_id,
+  name: t.name ?? t.title,
+  lat: t.lat ?? t.latitude,
+  lng: t.lng ?? t.longitude,
+  required_points: t.required_points ?? t.requiredPoints,
+  current_points: t.current_points ?? t.currentPoints ?? 0,
+  status: t.status ?? 'open',
+  image_url: t.image_url ?? null
+});
 
 export default function GoogleMapView() {
   const mapRef = useRef(null);
@@ -72,7 +88,8 @@ export default function GoogleMapView() {
           setMapError("Tasks table not found. Please check your database setup.");
         }
       } else {
-        setTasks(data || []);
+        const normalizedTasks = (data || []).map(normalizeTask);
+        setTasks(normalizedTasks);
       }
     } catch (err) {
       console.error("Error fetching tasks:", err);
@@ -198,20 +215,20 @@ export default function GoogleMapView() {
 
           // Create LoftSmart-style info window content
           const progressPercentage = Math.round((task.current_points / task.required_points) * 100);
-          const statusText = task.status === "completed" ? 
-            "✅ Completed" : 
-            `<button class="btn btn-primary" onclick="window.openContributionModal('${task.id}')" style="
-              background: linear-gradient(135deg, #00FFFF, #FF00FF);
-              color: white;
-              border: none;
-              border-radius: 0.75rem;
-              padding: 0.75rem 1.5rem;
-              font-weight: 500;
-              cursor: pointer;
-              transition: all 0.2s ease;
-              box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
-              text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
-            ">💎 Contribute</button>`;
+          const statusText = task.status === "completed" ?
+            "✅ Completed" :
+            `<div class="flex justify-center">
+              <button onclick="window.openContributionModal('${task.id}')" class="px-4 py-2 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2" style="
+                background: linear-gradient(135deg, #00FFFF, #FF00FF);
+                color: white;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+              ">
+                💎 Contribute
+              </button>
+            </div>`;
           
           const infoWindowContent = `
             <div style="font-family: 'Outfit', 'Rubik', sans-serif; padding: 20px; min-width: 320px; color: #E5E7EB; background: rgba(15, 15, 26, 0.95); border-radius: 1rem; border: 1px solid #00FFFF; box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);">
@@ -340,154 +357,140 @@ export default function GoogleMapView() {
 
   return (
     <>
-      <div className="map-container relative" style={{ height: "calc(100vh - 80px)" }}>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3 }}
+        className="map-container relative"
+        style={{ height: "calc(100vh - 80px)", background: "#0f0f1a" }}
+      >
         <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
         
         {/* Create Task Button */}
-        <div className="absolute top-4 right-4 z-10">
-          <a 
-            href="/admin" 
-            className="px-6 py-3 bg-gradient-to-r from-primary to-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-glow-magenta flex items-center gap-2"
-            style={{
-              boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)",
-              textShadow: "0 0 5px rgba(255, 255, 255, 0.5)"
-            }}
-          >
-            ➕ Create Task
-          </a>
-        </div>
+        <motion.div
+          initial={{ x: 100, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="absolute top-4 right-4 z-10"
+        >
+          <Link href="/admin">
+            <Button
+              variant="primary"
+              className="flex items-center gap-2"
+            >
+              ➕ Create Task
+            </Button>
+          </Link>
+        </motion.div>
         
         {/* Debug info */}
 
           {/* Map Error Message - Removed */}
 
           {/* Location Permission Request */}
-          {locationPermission === 'denied' && (
-            <div className="bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl shadow-lg shadow-black/20 fade-in" style={{
-              position: "absolute",
-              top: "10px",
-              left: "10px",
-              right: "10px",
-              background: "rgba(15, 15, 26, 0.95)",
-              border: "1px solid #FF00FF",
-              padding: "1rem",
-              borderRadius: "8px",
-              zIndex: 1000,
-              boxShadow: "0 0 20px rgba(255, 0, 255, 0.3)"
-            }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
-                <span style={{ fontSize: "1.25rem" }}>📍</span>
-                <span style={{ fontWeight: "600", color: "#FF00FF", textShadow: "0 0 10px rgba(255, 0, 255, 0.5)" }}>Location Access Needed</span>
-              </div>
-              <p style={{ fontSize: "0.875rem", color: "#9CA3AF", marginBottom: "1rem" }}>
-                To center the map on your location and show nearby tasks, please allow location access.
-              </p>
-              <button 
-                onClick={getUserLocation}
-                className="btn btn-primary"
-                style={{ 
-                  fontSize: "0.875rem", 
-                  padding: "0.5rem 1rem",
-                  background: "linear-gradient(135deg, #FF00FF, #6D28D9)",
-                  border: "none",
-                  borderRadius: "0.5rem",
-                  color: "white",
-                  cursor: "pointer",
-                  boxShadow: "0 0 15px rgba(255, 0, 255, 0.4)"
-                }}
+          <AnimatePresence>
+            {locationPermission === 'denied' && (
+              <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="absolute top-4 left-4 right-4 z-50"
               >
-                📍 Allow Location Access
-              </button>
-            </div>
-          )}
+                <Card className="p-4">
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-2xl">📍</span>
+                    <span className="font-bold text-primary" style={{
+                      textShadow: "0 0 10px rgba(255, 0, 255, 0.5)"
+                    }}>
+                      Location Access Needed
+                    </span>
+                  </div>
+                  <p className="text-text-secondary text-sm mb-4">
+                    To center the map on your location and show nearby tasks, please allow location access.
+                  </p>
+                  <Button
+                    onClick={getUserLocation}
+                    variant="primary"
+                    className="w-full"
+                  >
+                    📍 Allow Location Access
+                  </Button>
+                </Card>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* API Key Missing Message */}
-          {!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && !mapError && (
-        <div className="bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl shadow-lg shadow-black/20 fade-in" style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          textAlign: "center",
-          maxWidth: "500px",
-          background: "rgba(15, 15, 26, 0.95)",
-          border: "2px solid #00FFFF",
-          boxShadow: "0 0 30px rgba(0, 255, 255, 0.4)"
-        }}>
-          <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🗺️</div>
-          <h3 style={{
-            color: "#00FFFF",
-            marginBottom: "1rem",
-            fontSize: "1.5rem",
-            textShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
-          }}>
-            Google Maps Setup Required
-          </h3>
-          <p style={{ marginBottom: "1.5rem", color: "#9CA3AF" }}>
-            To see the interactive map, you need to add your Google Maps API key:
-          </p>
-          <ol style={{ textAlign: "left", marginBottom: "1.5rem", color: "#9CA3AF" }}>
-            <li>Get API key from <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style={{ color: "#00FFFF", textShadow: "0 0 5px rgba(0, 255, 255, 0.5)" }}>Google Cloud Console</a></li>
-            <li>Add to your <code>.env.local</code> file:</li>
-          </ol>
-          <code style={{
-            background: "#374151",
-            padding: "1rem",
-            borderRadius: "0.5rem",
-            display: "block",
-            marginBottom: "1.5rem",
-            color: "#00FFFF",
-            fontSize: "0.875rem",
-            border: "1px solid #00FFFF",
-            boxShadow: "0 0 10px rgba(0, 255, 255, 0.3)"
-          }}>
-            NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_key_here
-          </code>
-          <p style={{ fontSize: "0.875rem", color: "#9CA3AF" }}>
-            Or use the <a href="/admin" style={{ color: "#00FFFF", textShadow: "0 0 5px rgba(0, 255, 255, 0.5)" }}>Admin Panel</a> to manage tasks without the map.
-          </p>
-        </div>
-      )}
+          <AnimatePresence>
+            {!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && !mapError && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="absolute inset-0 z-50 flex items-center justify-center"
+              >
+                <Card className="max-w-lg mx-4 p-6 text-center">
+                  <div className="text-4xl mb-4">🗺️</div>
+                  <h3 className="text-2xl font-bold text-primary mb-4" style={{
+                    textShadow: "0 0 15px rgba(0, 255, 255, 0.5)"
+                  }}>
+                    Google Maps Setup Required
+                  </h3>
+                  <p className="text-text-secondary mb-6">
+                    To see the interactive map, you need to add your Google Maps API key:
+                  </p>
+                  <ol className="text-left mb-6 text-text-secondary text-sm space-y-2">
+                    <li>1. Get API key from <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" className="text-primary hover:underline">Google Cloud Console</a></li>
+                    <li>2. Add to your <code className="bg-background px-2 py-1 rounded text-primary">.env.local</code> file:</li>
+                  </ol>
+                  <code className="block bg-background border border-primary/30 rounded-lg p-4 mb-6 text-primary text-sm" style={{
+                    boxShadow: "0 0 10px rgba(0, 255, 255, 0.3)"
+                  }}>
+                    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_key_here
+                  </code>
+                  <p className="text-text-secondary text-sm mb-4">
+                    Or use the <Link href="/admin" className="text-primary hover:underline">Admin Panel</Link> to manage tasks without the map.
+                  </p>
+                  <Link href="/admin">
+                    <Button variant="primary">
+                      🔧 Admin Panel
+                    </Button>
+                  </Link>
+                </Card>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
       {/* Tasks List Fallback - Hidden */}
 
       {/* No Tasks Message */}
-      {process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && tasks.length === 0 && (
-        <div className="bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl shadow-lg shadow-black/20 fade-in" style={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          textAlign: "center",
-          background: "rgba(15, 15, 26, 0.95)",
-          border: "2px solid #FF00FF",
-          boxShadow: "0 0 30px rgba(255, 0, 255, 0.4)"
-        }}>
-          <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>📋</div>
-          <h3 style={{
-            color: "#FF00FF",
-            marginBottom: "1rem",
-            fontSize: "1.5rem",
-            textShadow: "0 0 10px rgba(255, 0, 255, 0.5)"
-          }}>
-            No Tasks Available
-          </h3>
-          <p style={{ marginBottom: "1.5rem", color: "#9CA3AF" }}>
-            Get started by adding some repair tasks to the map.
-          </p>
-          <a href="/admin" className="btn btn-primary" style={{
-            background: "linear-gradient(135deg, #FF00FF, #6D28D9)",
-            border: "none",
-            borderRadius: "0.5rem",
-            padding: "0.75rem 1.5rem",
-            color: "white",
-            textDecoration: "none",
-            boxShadow: "0 0 15px rgba(255, 0, 255, 0.4)"
-          }}>
-            🔧 Add Tasks
-          </a>
-        </div>
-      )}
+      <AnimatePresence>
+        {process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && tasks.length === 0 && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="absolute inset-0 z-40 flex items-center justify-center"
+          >
+            <Card className="max-w-md mx-4 p-6 text-center">
+              <div className="text-4xl mb-4">📋</div>
+              <h3 className="text-2xl font-bold text-accent mb-4" style={{
+                textShadow: "0 0 15px rgba(255, 0, 255, 0.5)"
+              }}>
+                No Tasks Available
+              </h3>
+              <p className="text-text-secondary mb-6">
+                Get started by adding some repair tasks to the map.
+              </p>
+              <Link href="/admin">
+                <Button variant="primary">
+                  🔧 Add Tasks
+                </Button>
+              </Link>
+            </Card>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
         {/* Contribution Modal */}
         <ContributionModal
@@ -496,7 +499,7 @@ export default function GoogleMapView() {
           task={contributionModal.task}
           onContribute={contribute}
         />
-      </div>
-      </>
-    );
-  }
+      </motion.div>
+    </>
+  );
+}

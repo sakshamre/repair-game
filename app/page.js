@@ -1,11 +1,10 @@
+import Link from "next/link";
+import GoogleMapView from "../components/GoogleMapView";
+
 export default function Home() {
   return (
-    <div>
-      <h1>SCAYN Repair Game</h1>
-      <p>Welcome to the repair game!</p>
-      <div>
-        <p>Map Container - Google Maps will be rendered here</p>
-      </div>
+    <div className="relative h-[calc(100vh-80px)] bg-background">
+      <GoogleMapView />
     </div>
   );
 }

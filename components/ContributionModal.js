@@ -1,5 +1,9 @@
 "use client";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Button from "./ui/Button";
+import Card from "./ui/Card";
+import Input from "./ui/Input";
 
 export default function ContributionModal({ isOpen, onClose, task, onContribute }) {
   const [amount, setAmount] = useState("");
@@ -26,212 +30,130 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
   const quickAmounts = [10, 25, 50, 100];
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" style={{ backdropFilter: "blur(4px)" }}>
-      <div className="cyber-card p-8 rounded-xl border border-cyber-primary/30 max-w-md w-full mx-4" style={{ 
-        background: "rgba(15, 15, 26, 0.95)",
-        boxShadow: "0 0 30px rgba(0, 255, 255, 0.4)"
-      }}>
-        <div style={{ marginBottom: "1.5rem" }}>
-          <h3 style={{ 
-            margin: "0 0 0.5rem 0", 
-            color: "#00FFFF",
-            fontSize: "1.5rem",
-            fontWeight: "600",
-            textShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
-          }}>
-            💰 Contribute to Task
-          </h3>
-          <p style={{ 
-            margin: 0, 
-            color: "#9CA3AF",
-            fontSize: "1rem"
-          }}>
-            {task?.name}
-          </p>
-        </div>
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+          style={{ backdropFilter: "blur(4px)" }}
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            className="max-w-md w-full mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Card className="p-8">
+              <div className="mb-6">
+                <h3 className="text-2xl font-bold text-primary mb-2" style={{
+                  textShadow: "0 0 15px rgba(0, 255, 255, 0.5)"
+                }}>
+                  💰 Contribute to Task
+                </h3>
+                <p className="text-text-secondary">
+                  {task?.name}
+                </p>
+              </div>
 
-        {task && (
-          <div style={{ 
-            marginBottom: "1.5rem",
-            padding: "1rem",
-            background: "#374151",
-            borderRadius: "0.75rem",
-            border: "1px solid #00FFFF"
-          }}>
-            <div style={{ 
-              display: "flex", 
-              justifyContent: "space-between", 
-              marginBottom: "0.5rem",
-              fontSize: "0.875rem",
-              color: "#9CA3AF"
-            }}>
-              <span>Progress</span>
-              <span>{task.current_points} / {task.required_points} coins</span>
-            </div>
-            <div style={{ 
-              width: "100%", 
-              height: "8px", 
-              background: "#1f2937", 
-              borderRadius: "4px", 
-              overflow: "hidden",
-              border: "1px solid #00FFFF"
-            }}>
-              <div 
-                style={{ 
-                  width: `${Math.round((task.current_points / task.required_points) * 100)}%`,
-                  height: "100%",
-                  background: "linear-gradient(90deg, #00FFFF, #00CCCC)",
-                  borderRadius: "4px",
-                  boxShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
-                }}
-              />
-            </div>
-            <div style={{ 
-              textAlign: "center", 
-              marginTop: "0.5rem",
-              fontSize: "0.875rem",
-              fontWeight: "600",
-              color: "#00FFFF",
-              textShadow: "0 0 5px rgba(0, 255, 255, 0.5)"
-            }}>
-              {Math.round((task.current_points / task.required_points) * 100)}% Complete
-            </div>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit}>
-          <div style={{ marginBottom: "1rem" }}>
-            <label style={{
-              display: "block",
-              marginBottom: "0.5rem",
-              fontWeight: "600",
-              color: "#E5E7EB"
-            }}>
-              Contribution Amount (Coins)
-            </label>
-            <input
-              type="number"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              placeholder="Enter amount"
-              min="1"
-              required
-              style={{
-                width: "100%",
-                padding: "0.875rem 1rem",
-                border: "1px solid #374151",
-                borderRadius: "0.75rem",
-                fontSize: "1rem",
-                background: "#0f0f1a",
-                color: "#E5E7EB",
-                focus: "border-cyber-primary"
-              }}
-            />
-          </div>
-
-          <div style={{ marginBottom: "1.5rem" }}>
-            <p style={{ 
-              margin: "0 0 0.75rem 0", 
-              fontSize: "0.875rem", 
-              color: "#9CA3AF" 
-            }}>
-              Quick amounts:
-            </p>
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-              {quickAmounts.map((quickAmount) => (
-                <button
-                  key={quickAmount}
-                  type="button"
-                  onClick={() => setAmount(quickAmount.toString())}
-                  style={{
-                    padding: "0.5rem 1rem",
-                    border: "1px solid #374151",
-                    borderRadius: "0.5rem",
-                    background: "#0f0f1a",
-                    color: "#E5E7EB",
-                    cursor: "pointer",
-                    fontSize: "0.875rem",
-                    fontWeight: "500",
-                    transition: "all 0.2s ease"
-                  }}
-                  onMouseOver={(e) => {
-                    e.target.style.background = "rgba(0, 255, 255, 0.1)";
-                    e.target.style.borderColor = "#00FFFF";
-                    e.target.style.color = "#00FFFF";
-                    e.target.style.boxShadow = "0 0 10px rgba(0, 255, 255, 0.3)";
-                  }}
-                  onMouseOut={(e) => {
-                    e.target.style.background = "#0f0f1a";
-                    e.target.style.borderColor = "#374151";
-                    e.target.style.color = "#E5E7EB";
-                    e.target.style.boxShadow = "none";
-                  }}
-                >
-                  {quickAmount} coins
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ display: "flex", gap: "0.75rem" }}>
-            <button
-              type="button"
-              onClick={onClose}
-              style={{ 
-                flex: 1,
-                padding: "0.75rem 1rem",
-                border: "1px solid #374151",
-                borderRadius: "0.5rem",
-                background: "transparent",
-                color: "#9CA3AF",
-                cursor: "pointer",
-                fontSize: "0.875rem",
-                fontWeight: "500",
-                transition: "all 0.2s ease"
-              }}
-              onMouseOver={(e) => {
-                e.target.style.borderColor = "#FF00FF";
-                e.target.style.color = "#FF00FF";
-                e.target.style.boxShadow = "0 0 10px rgba(255, 0, 255, 0.3)";
-              }}
-              onMouseOut={(e) => {
-                e.target.style.borderColor = "#374151";
-                e.target.style.color = "#9CA3AF";
-                e.target.style.boxShadow = "none";
-              }}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={loading || !amount || amount <= 0}
-              style={{ 
-                flex: 1,
-                padding: "0.75rem 1rem",
-                border: "none",
-                borderRadius: "0.5rem",
-                background: "linear-gradient(135deg, #00FFFF, #FF00FF)",
-                color: "white",
-                cursor: "pointer",
-                fontSize: "0.875rem",
-                fontWeight: "500",
-                transition: "all 0.2s ease",
-                boxShadow: "0 0 15px rgba(0, 255, 255, 0.4)",
-                textShadow: "0 0 5px rgba(255, 255, 255, 0.5)"
-              }}
-            >
-              {loading ? (
-                <>
-                  <div className="loading-spinner" style={{ marginRight: "0.5rem" }} />
-                  Contributing...
-                </>
-              ) : (
-                `💎 Contribute ${amount || 0} Coins`
+              {task && (
+                <div className="mb-6 p-4 bg-background/50 border border-primary/30 rounded-xl">
+                  <div className="flex justify-between items-center mb-3 text-sm text-text-secondary">
+                    <span>Progress</span>
+                    <span className="font-semibold text-text-primary">
+                      {task.current_points} / {task.required_points} coins
+                    </span>
+                  </div>
+                  <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-primary/20">
+                    <motion.div
+                      className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
+                      style={{
+                        width: `${Math.round((task.current_points / task.required_points) * 100)}%`,
+                        boxShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
+                      }}
+                      initial={{ width: 0 }}
+                      animate={{
+                        width: `${Math.round((task.current_points / task.required_points) * 100)}%`
+                      }}
+                      transition={{ duration: 0.8, ease: "easeOut" }}
+                    />
+                  </div>
+                  <div className="text-center mt-2 text-sm font-semibold text-primary" style={{
+                    textShadow: "0 0 5px rgba(0, 255, 255, 0.5)"
+                  }}>
+                    {Math.round((task.current_points / task.required_points) * 100)}% Complete
+                  </div>
+                </div>
               )}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <Input
+                  label="Contribution Amount (Coins)"
+                  type="number"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  placeholder="Enter amount"
+                  min="1"
+                  required
+                />
+
+                <div>
+                  <p className="text-sm text-text-secondary mb-3">
+                    Quick amounts:
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {quickAmounts.map((quickAmount) => (
+                      <motion.button
+                        key={quickAmount}
+                        type="button"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setAmount(quickAmount.toString())}
+                        className="px-3 py-2 text-sm font-medium text-text-secondary bg-background border border-primary/30 rounded-lg hover:bg-primary/10 hover:border-primary hover:text-primary transition-all duration-200"
+                        style={{
+                          boxShadow: "0 0 5px rgba(0, 255, 255, 0.2)"
+                        }}
+                      >
+                        {quickAmount} coins
+                      </motion.button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex gap-3 pt-4">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={onClose}
+                    className="flex-1"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={loading || !amount || amount <= 0}
+                    className="flex-1"
+                  >
+                    {loading ? (
+                      <>
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
+                        Contributing...
+                      </>
+                    ) : (
+                      `💎 Contribute ${amount || 0} Coins`
+                    )}
+                  </Button>
+                </div>
+              </form>
+            </Card>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

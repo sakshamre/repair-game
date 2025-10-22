@@ -53,3 +53,247 @@ Import trace for requested module:
 ./app/globals.css.webpack[javascript/auto]!=!./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./app/globals.css
 ./app/globals.css
  ✓ Compiled /_error in 296ms (486 modules)
+ ✓ Compiled / in 134ms (430 modules)
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.]
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.] {
+  page: '/'
+}
+ ✓ Compiled /_error in 127ms (890 modules)
+ ⨯ [Error: Cannot find module '/Users/saksham/repair-game/.next/server/pages/_document.js'
+Require stack:
+- /Users/saksham/repair-game/node_modules/next/dist/server/require.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/load-components.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/utils.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/swc/options.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/swc/index.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/analysis/parse-module.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/analysis/get-page-static-info.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/lib/router-server.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/lib/start-server.js] {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array]
+}
+[Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.] {
+  page: '/'
+}
+ ⨯ [Error: Cannot find module '/Users/saksham/repair-game/.next/server/pages/_document.js'
+Require stack:
+- /Users/saksham/repair-game/node_modules/next/dist/server/require.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/load-components.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/utils.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/swc/options.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/swc/index.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/analysis/parse-module.js
+- /Users/saksham/repair-game/node_modules/next/dist/build/analysis/get-page-static-info.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/lib/router-utils/setup-dev-bundler.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/lib/router-server.js
+- /Users/saksham/repair-game/node_modules/next/dist/server/lib/start-server.js] {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array]
+}
+[Error: ENOENT: no such file or directory, open '/Users/saksham/repair-game/.next/fallback-build-manifest.json'] {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/saksham/repair-game/.next/fallback-build-manifest.json'
+}
+ GET / 500 in 1457ms
+ GET / 500 in 241ms
+ ✓ Compiled /favicon.ico in 103ms (539 modules)
+ GET /favicon.ico 200 in 182ms
+ ✓ Compiled in 455ms (1049 modules)
+ ✓ Compiled in 712ms (1835 modules)
+ ✓ Compiled in 157ms (1835 modules)
+ ✓ Compiled in 155ms (1835 modules)
+ ✓ Compiled in 145ms (1835 modules)
+ ✓ Compiled in 189ms (929 modules)
+ ⨯ ./components/GoogleMapView.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m       )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/GoogleMapView.js[0m:521:1]
+ [2m518[0m |               task={contributionModal.task}
+ [2m519[0m |               onContribute={contribute}
+ [2m520[0m |             />
+ [2m521[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m522[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m       </>
+ [2m523[0m |         );
+ [2m524[0m |       }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/GoogleMapView.js
+ ⨯ ./components/GoogleMapView.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m       )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/GoogleMapView.js[0m:524:1]
+ [2m521[0m |               task={contributionModal.task}
+ [2m522[0m |               onContribute={contribute}
+ [2m523[0m |             />
+ [2m524[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m525[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m       </>
+ [2m526[0m |         );
+ [2m527[0m |       }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/GoogleMapView.js
+ ⨯ ./components/GoogleMapView.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m       )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/GoogleMapView.js[0m:517:1]
+ [2m514[0m |               task={contributionModal.task}
+ [2m515[0m |               onContribute={contribute}
+ [2m516[0m |             />
+ [2m517[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m518[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m       </>
+ [2m519[0m |         );
+ [2m520[0m |       }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/GoogleMapView.js
+ ⨯ ./components/GoogleMapView.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m       )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/GoogleMapView.js[0m:510:1]
+ [2m507[0m |               task={contributionModal.task}
+ [2m508[0m |               onContribute={contribute}
+ [2m509[0m |             />
+ [2m510[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m511[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m       </>
+ [2m512[0m |         );
+ [2m513[0m |       }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/GoogleMapView.js
+ ⨯ ./components/GoogleMapView.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m       )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/GoogleMapView.js[0m:501:1]
+ [2m498[0m |               task={contributionModal.task}
+ [2m499[0m |               onContribute={contribute}
+ [2m500[0m |             />
+ [2m501[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m502[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m       </>
+ [2m503[0m |         );
+ [2m504[0m |       }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/GoogleMapView.js
+ ✓ Compiled in 259ms (824 modules)
+ ✓ Compiled in 103ms (825 modules)
+ ⨯ ./components/ContributionModal.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m     )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/ContributionModal.js[0m:244:1]
+ [2m241[0m |                 </button>
+ [2m242[0m |               </div>
+ [2m243[0m |             </form>
+ [2m244[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m245[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m     </div>
+ [2m246[0m |       );
+ [2m247[0m |     }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/ContributionModal.js
+./components/GoogleMapView.js
+ ⨯ ./components/ContributionModal.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m     )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/ContributionModal.js[0m:225:1]
+ [2m222[0m |                 </button>
+ [2m223[0m |               </div>
+ [2m224[0m |             </form>
+ [2m225[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m226[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m     </div>
+ [2m227[0m |       );
+ [2m228[0m |     }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/ContributionModal.js
+./components/GoogleMapView.js
+ ⨯ ./components/ContributionModal.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m     )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/ContributionModal.js[0m:206:1]
+ [2m203[0m |                 </button>
+ [2m204[0m |               </div>
+ [2m205[0m |             </form>
+ [2m206[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m207[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m     </div>
+ [2m208[0m |       );
+ [2m209[0m |     }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/ContributionModal.js
+./components/GoogleMapView.js
+ ⨯ ./components/ContributionModal.js
+Error:   [31mx[0m Expected '</', got 'jsx text (
+  [31m|[0m     )'
+     ,-[[36;1;4m/Users/saksham/repair-game/components/ContributionModal.js[0m:185:1]
+ [2m182[0m |                 </button>
+ [2m183[0m |               </div>
+ [2m184[0m |             </form>
+ [2m185[0m | [35;1m,[0m[35;1m-[0m[35;1m>[0m       </div>
+ [2m186[0m | [35;1m`[0m[35;1m-[0m[35;1m>[0m     </div>
+ [2m187[0m |       );
+ [2m188[0m |     }
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/ContributionModal.js
+./components/GoogleMapView.js
+ ⨯ ./components/ContributionModal.js
+Error:   [31mx[0m Unterminated regexp literal
+     ,-[[36;1;4m/Users/saksham/repair-game/components/ContributionModal.js[0m:158:1]
+ [2m155[0m |         </motion.div>
+ [2m156[0m |       )}
+ [2m157[0m |     </AnimatePresence>
+ [2m158[0m |         </form>
+     : [35;1m         ^^^^^^[0m
+ [2m159[0m |       </div>
+ [2m160[0m |     </div>
+ [2m161[0m |   );
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./components/ContributionModal.js
+./components/GoogleMapView.js
+ ✓ Compiled in 69ms (825 modules)
+ ✓ Compiled in 158ms (832 modules)
