@@ -2,7 +2,30 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { supabase } from "../lib/supabaseClient";
+
+// NavLink Component
+function NavLink({ href, label, icon, isActive = false }) {
+  return (
+    <Link href={href}>
+      <motion.div
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className={`px-4 py-2 rounded-lg transition-all duration-200 ${
+          isActive 
+            ? 'text-cyber-primary cyber-text-glow border-b-2 border-cyber-primary' 
+            : 'text-cyber-text-muted hover:text-cyber-primary hover:bg-cyber-bg/50'
+        }`}
+      >
+        <span className="flex items-center gap-2 text-sm font-medium">
+          <span>{icon}</span>
+          <span>{label}</span>
+        </span>
+      </motion.div>
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const [coins, setCoins] = useState(0);
@@ -33,116 +56,54 @@ export default function Navbar() {
     window.location.href = "/profile";
   }
 
-      return (
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "1.25rem 2rem",
-          background: "linear-gradient(135deg, var(--primary-600), var(--primary-700))",
-          color: "white",
-          boxShadow: "var(--shadow-lg)",
-          borderBottom: "1px solid var(--primary-200)",
-          position: "sticky",
-          top: 0,
-          zIndex: 100
-        }}>
-      <div style={{
-        fontWeight: "700",
-        fontSize: "1.5rem",
-        display: "flex",
-        alignItems: "center",
-        gap: "0.5rem"
-      }}>
-        🔧 RepairGame
-      </div>
+  return (
+    <motion.nav 
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="sticky top-0 z-50 bg-cyber-bg/95 backdrop-blur-md border-b border-cyber-primary/20 px-8 py-4"
+    >
+      <div className="flex items-center justify-between">
+        {/* SCAYN Brand */}
+        <motion.div 
+          whileHover={{ scale: 1.05 }}
+          className="flex items-center gap-3"
+        >
+          <div className="text-3xl font-bold text-cyber-primary cyber-text-glow">
+            SCAYN
+          </div>
+        </motion.div>
       
-          <div style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "2rem"
-          }}>
-            <div style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.75rem",
-              background: "rgba(255, 255, 255, 0.15)",
-              padding: "0.75rem 1.25rem",
-              borderRadius: "2rem",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              boxShadow: "var(--shadow-sm)"
-            }}>
-              <span style={{ fontSize: "1.25rem" }}>💰</span>
-              <span style={{ fontWeight: "600", fontSize: "1rem" }}>{coins} coins</span>
-            </div>
+        {/* Navigation and User Info */}
+        <div className="flex items-center gap-6">
+          {/* Coins Display */}
+          <motion.div 
+            whileHover={{ scale: 1.05 }}
+            className="flex items-center gap-3 px-4 py-2 rounded-full cyber-card border border-cyber-primary/30"
+          >
+            <span className="text-xl">💰</span>
+            <span className="font-semibold text-cyber-primary">{coins}</span>
+          </motion.div>
         
-            <div style={{ display: "flex", gap: "0.75rem" }}>
-              <Link href="/games" style={{
-                color: "white",
-                textDecoration: "none",
-                padding: "0.75rem 1.25rem",
-                borderRadius: "0.75rem",
-                transition: "all 0.2s ease",
-                fontWeight: "500",
-                background: "rgba(255, 255, 255, 0.1)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                fontSize: "0.875rem"
-              }}>🎮 Games</Link>
-              <Link href="/leaderboards" style={{
-                color: "white",
-                textDecoration: "none",
-                padding: "0.75rem 1.25rem",
-                borderRadius: "0.75rem",
-                transition: "all 0.2s ease",
-                fontWeight: "500",
-                background: "rgba(255, 255, 255, 0.1)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                fontSize: "0.875rem"
-              }}>🏆 Leaderboards</Link>
-              <Link href="/admin" style={{
-                color: "white",
-                textDecoration: "none",
-                padding: "0.75rem 1.25rem",
-                borderRadius: "0.75rem",
-                transition: "all 0.2s ease",
-                fontWeight: "500",
-                background: "rgba(255, 255, 255, 0.1)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                fontSize: "0.875rem"
-              }}>🔧 Admin</Link>
-              <Link href="/profile" style={{
-                color: "white",
-                textDecoration: "none",
-                padding: "0.75rem 1.25rem",
-                borderRadius: "0.75rem",
-                transition: "all 0.2s ease",
-                fontWeight: "500",
-                background: "rgba(255, 255, 255, 0.1)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                fontSize: "0.875rem"
-              }}>⚙️ Profile</Link>
-              {username && (
-                <button
-                  onClick={signOut}
-                  style={{
-                    background: "rgba(255, 255, 255, 0.15)",
-                    color: "white",
-                    border: "1px solid rgba(255, 255, 255, 0.3)",
-                    padding: "0.75rem 1.25rem",
-                    borderRadius: "0.75rem",
-                    cursor: "pointer",
-                    fontWeight: "500",
-                    transition: "all 0.2s ease",
-                    fontSize: "0.875rem",
-                    boxShadow: "var(--shadow-sm)"
-                  }}
-                >
-                  Logout
-                </button>
-              )}
+          {/* Navigation Links */}
+          <div className="flex items-center gap-3">
+            <NavLink href="/" label="Map" icon="🗺️" />
+            <NavLink href="/leaderboards" label="Leaderboard" icon="🏆" />
+            <NavLink href="/games" label="Games" icon="🎮" />
+            <NavLink href="/admin" label="Admin" icon="🔧" />
+          {/* Profile/Logout */}
+          {username && (
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={signOut}
+              className="px-4 py-2 rounded-lg text-sm font-medium text-cyber-text-muted hover:text-cyber-primary hover:bg-cyber-bg/50 transition-all duration-200 border border-cyber-border/50 hover:border-cyber-primary/50"
+            >
+              Logout
+            </motion.button>
+          )}
         </div>
       </div>
-    </div>
+    </motion.nav>
   );
 }
