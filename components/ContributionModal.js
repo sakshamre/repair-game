@@ -26,20 +26,24 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
   const quickAmounts = [10, 25, 50, 100];
 
   return (
-    <div className="contribution-modal">
-      <div className="contribution-content">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" style={{ backdropFilter: "blur(4px)" }}>
+      <div className="cyber-card p-8 rounded-xl border border-cyber-primary/30 max-w-md w-full mx-4" style={{ 
+        background: "rgba(15, 15, 26, 0.95)",
+        boxShadow: "0 0 30px rgba(0, 255, 255, 0.4)"
+      }}>
         <div style={{ marginBottom: "1.5rem" }}>
           <h3 style={{ 
             margin: "0 0 0.5rem 0", 
-            color: "var(--foreground)",
+            color: "#00FFFF",
             fontSize: "1.5rem",
-            fontWeight: "600"
+            fontWeight: "600",
+            textShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
           }}>
             💰 Contribute to Task
           </h3>
           <p style={{ 
             margin: 0, 
-            color: "var(--muted)",
+            color: "#9CA3AF",
             fontSize: "1rem"
           }}>
             {task?.name}
@@ -50,25 +54,35 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
           <div style={{ 
             marginBottom: "1.5rem",
             padding: "1rem",
-            background: "var(--gray-50)",
+            background: "#374151",
             borderRadius: "0.75rem",
-            border: "1px solid var(--border)"
+            border: "1px solid #00FFFF"
           }}>
             <div style={{ 
               display: "flex", 
               justifyContent: "space-between", 
               marginBottom: "0.5rem",
               fontSize: "0.875rem",
-              color: "var(--muted)"
+              color: "#9CA3AF"
             }}>
               <span>Progress</span>
               <span>{task.current_points} / {task.required_points} coins</span>
             </div>
-            <div className="progress-bar">
+            <div style={{ 
+              width: "100%", 
+              height: "8px", 
+              background: "#1f2937", 
+              borderRadius: "4px", 
+              overflow: "hidden",
+              border: "1px solid #00FFFF"
+            }}>
               <div 
-                className="progress-fill"
                 style={{ 
-                  width: `${Math.round((task.current_points / task.required_points) * 100)}%`
+                  width: `${Math.round((task.current_points / task.required_points) * 100)}%`,
+                  height: "100%",
+                  background: "linear-gradient(90deg, #00FFFF, #00CCCC)",
+                  borderRadius: "4px",
+                  boxShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
                 }}
               />
             </div>
@@ -77,7 +91,8 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
               marginTop: "0.5rem",
               fontSize: "0.875rem",
               fontWeight: "600",
-              color: "var(--foreground)"
+              color: "#00FFFF",
+              textShadow: "0 0 5px rgba(0, 255, 255, 0.5)"
             }}>
               {Math.round((task.current_points / task.required_points) * 100)}% Complete
             </div>
@@ -90,7 +105,7 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
               display: "block",
               marginBottom: "0.5rem",
               fontWeight: "600",
-              color: "var(--foreground)"
+              color: "#E5E7EB"
             }}>
               Contribution Amount (Coins)
             </label>
@@ -104,11 +119,12 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
               style={{
                 width: "100%",
                 padding: "0.875rem 1rem",
-                border: "1px solid var(--border)",
+                border: "1px solid #374151",
                 borderRadius: "0.75rem",
                 fontSize: "1rem",
-                background: "var(--background)",
-                color: "var(--foreground)"
+                background: "#0f0f1a",
+                color: "#E5E7EB",
+                focus: "border-cyber-primary"
               }}
             />
           </div>
@@ -117,7 +133,7 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
             <p style={{ 
               margin: "0 0 0.75rem 0", 
               fontSize: "0.875rem", 
-              color: "var(--muted)" 
+              color: "#9CA3AF" 
             }}>
               Quick amounts:
             </p>
@@ -129,22 +145,26 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
                   onClick={() => setAmount(quickAmount.toString())}
                   style={{
                     padding: "0.5rem 1rem",
-                    border: "1px solid var(--border)",
+                    border: "1px solid #374151",
                     borderRadius: "0.5rem",
-                    background: "var(--background)",
-                    color: "var(--foreground)",
+                    background: "#0f0f1a",
+                    color: "#E5E7EB",
                     cursor: "pointer",
                     fontSize: "0.875rem",
                     fontWeight: "500",
                     transition: "all 0.2s ease"
                   }}
                   onMouseOver={(e) => {
-                    e.target.style.background = "var(--primary-50)";
-                    e.target.style.borderColor = "var(--primary-300)";
+                    e.target.style.background = "rgba(0, 255, 255, 0.1)";
+                    e.target.style.borderColor = "#00FFFF";
+                    e.target.style.color = "#00FFFF";
+                    e.target.style.boxShadow = "0 0 10px rgba(0, 255, 255, 0.3)";
                   }}
                   onMouseOut={(e) => {
-                    e.target.style.background = "var(--background)";
-                    e.target.style.borderColor = "var(--border)";
+                    e.target.style.background = "#0f0f1a";
+                    e.target.style.borderColor = "#374151";
+                    e.target.style.color = "#E5E7EB";
+                    e.target.style.boxShadow = "none";
                   }}
                 >
                   {quickAmount} coins
@@ -157,16 +177,48 @@ export default function ContributionModal({ isOpen, onClose, task, onContribute 
             <button
               type="button"
               onClick={onClose}
-              className="btn btn-secondary"
-              style={{ flex: 1 }}
+              style={{ 
+                flex: 1,
+                padding: "0.75rem 1rem",
+                border: "1px solid #374151",
+                borderRadius: "0.5rem",
+                background: "transparent",
+                color: "#9CA3AF",
+                cursor: "pointer",
+                fontSize: "0.875rem",
+                fontWeight: "500",
+                transition: "all 0.2s ease"
+              }}
+              onMouseOver={(e) => {
+                e.target.style.borderColor = "#FF00FF";
+                e.target.style.color = "#FF00FF";
+                e.target.style.boxShadow = "0 0 10px rgba(255, 0, 255, 0.3)";
+              }}
+              onMouseOut={(e) => {
+                e.target.style.borderColor = "#374151";
+                e.target.style.color = "#9CA3AF";
+                e.target.style.boxShadow = "none";
+              }}
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !amount || amount <= 0}
-              className="btn btn-primary"
-              style={{ flex: 1 }}
+              style={{ 
+                flex: 1,
+                padding: "0.75rem 1rem",
+                border: "none",
+                borderRadius: "0.5rem",
+                background: "linear-gradient(135deg, #00FFFF, #FF00FF)",
+                color: "white",
+                cursor: "pointer",
+                fontSize: "0.875rem",
+                fontWeight: "500",
+                transition: "all 0.2s ease",
+                boxShadow: "0 0 15px rgba(0, 255, 255, 0.4)",
+                textShadow: "0 0 5px rgba(255, 255, 255, 0.5)"
+              }}
             >
               {loading ? (
                 <>

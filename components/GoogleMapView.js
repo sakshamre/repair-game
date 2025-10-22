@@ -200,7 +200,7 @@ export default function GoogleMapView() {
           const statusText = task.status === "completed" ? 
             "✅ Completed" : 
             `<button class="btn btn-primary" onclick="window.openContributionModal('${task.id}')" style="
-              background: var(--primary-600);
+              background: linear-gradient(135deg, #00FFFF, #FF00FF);
               color: white;
               border: none;
               border-radius: 0.75rem;
@@ -208,36 +208,39 @@ export default function GoogleMapView() {
               font-weight: 500;
               cursor: pointer;
               transition: all 0.2s ease;
+              box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+              text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
             ">💎 Contribute</button>`;
           
           const infoWindowContent = `
-            <div style="font-family: 'Inter', system-ui, sans-serif; padding: 20px; min-width: 320px; color: var(--foreground); background: var(--card); border-radius: 1rem; box-shadow: var(--shadow-lg);">
+            <div style="font-family: 'Outfit', 'Rubik', sans-serif; padding: 20px; min-width: 320px; color: #E5E7EB; background: rgba(15, 15, 26, 0.95); border-radius: 1rem; border: 1px solid #00FFFF; box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);">
               ${task.image_url ? `
                 <div style="margin-bottom: 16px;">
-                  <img src="${task.image_url}" alt="${task.name}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 0.75rem; box-shadow: var(--shadow-sm);">
+                  <img src="${task.image_url}" alt="${task.name}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 0.75rem; border: 1px solid #374151;">
                 </div>
               ` : ''}
-              <h3 style="margin: 0 0 12px 0; color: var(--foreground); font-size: 20px; font-weight: 600;">${task.name}</h3>
-              <div style="margin-bottom: 12px; color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 0.5rem;">
+              <h3 style="margin: 0 0 12px 0; color: #00FFFF; font-size: 20px; font-weight: 600; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);">${task.name}</h3>
+              <div style="margin-bottom: 12px; color: #9CA3AF; font-size: 14px; display: flex; align-items: center; gap: 0.5rem;">
                 <span>📍</span>
                 <span>${task.lat.toFixed(4)}, ${task.lng.toFixed(4)}</span>
               </div>
               <div style="margin-bottom: 16px;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: var(--muted);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #9CA3AF;">
                   <span>Progress</span>
-                  <span style="font-weight: 600; color: var(--foreground);">${task.current_points} / ${task.required_points} coins</span>
+                  <span style="font-weight: 600; color: #E5E7EB;">${task.current_points} / ${task.required_points} coins</span>
                 </div>
-                <div style="width: 100%; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; position: relative;">
+                <div style="width: 100%; height: 8px; background: #374151; border-radius: 4px; overflow: hidden; position: relative; border: 1px solid #00FFFF;">
                   <div style="
                     width: ${progressPercentage}%; 
                     height: 100%; 
-                    background: linear-gradient(90deg, ${task.status === 'completed' ? 'var(--success-500)' : task.status === 'in-progress' ? 'var(--warning-500)' : 'var(--primary-500)'}, ${task.status === 'completed' ? 'var(--success-600)' : task.status === 'in-progress' ? 'var(--warning-600)' : 'var(--primary-600)'}); 
+                    background: linear-gradient(90deg, ${task.status === 'completed' ? '#00FF00' : task.status === 'in-progress' ? '#FF00FF' : '#00FFFF'}, ${task.status === 'completed' ? '#00CC00' : task.status === 'in-progress' ? '#CC00CC' : '#00CCCC'}); 
                     border-radius: 4px;
                     transition: width 0.3s ease;
                     position: relative;
+                    box-shadow: 0 0 10px ${task.status === 'completed' ? 'rgba(0, 255, 0, 0.5)' : task.status === 'in-progress' ? 'rgba(255, 0, 255, 0.5)' : 'rgba(0, 255, 255, 0.5)'};
                   "></div>
                 </div>
-                <div style="text-align: center; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--foreground);">
+                <div style="text-align: center; margin-top: 8px; font-size: 14px; font-weight: 600; color: #00FFFF; text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);">
                   ${progressPercentage}% Complete
                 </div>
               </div>
@@ -249,8 +252,10 @@ export default function GoogleMapView() {
                   font-weight: 600; 
                   text-transform: uppercase;
                   letter-spacing: 0.05em;
-                  background: ${task.status === 'completed' ? 'var(--success-100)' : task.status === 'in-progress' ? 'var(--warning-100)' : 'var(--primary-100)'}; 
-                  color: ${task.status === 'completed' ? 'var(--success-800)' : task.status === 'in-progress' ? 'var(--warning-800)' : 'var(--primary-800)'};
+                  background: ${task.status === 'completed' ? 'rgba(0, 255, 0, 0.2)' : task.status === 'in-progress' ? 'rgba(255, 0, 255, 0.2)' : 'rgba(0, 255, 255, 0.2)'}; 
+                  color: ${task.status === 'completed' ? '#00FF00' : task.status === 'in-progress' ? '#FF00FF' : '#00FFFF'};
+                  border: 1px solid ${task.status === 'completed' ? '#00FF00' : task.status === 'in-progress' ? '#FF00FF' : '#00FFFF'};
+                  text-shadow: 0 0 5px ${task.status === 'completed' ? 'rgba(0, 255, 0, 0.5)' : task.status === 'in-progress' ? 'rgba(255, 0, 255, 0.5)' : 'rgba(0, 255, 255, 0.5)'};
                 ">
                   ${task.status.toUpperCase()}
                 </span>
@@ -334,7 +339,7 @@ export default function GoogleMapView() {
 
   return (
     <>
-      <div className="map-container" style={{ margin: "2rem", height: "80vh" }}>
+      <div className="map-container relative" style={{ height: "80vh" }}>
         <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
         
         {/* Debug info */}
@@ -343,28 +348,38 @@ export default function GoogleMapView() {
 
           {/* Location Permission Request */}
           {locationPermission === 'denied' && (
-            <div className="card fade-in" style={{
+            <div className="cyber-card fade-in" style={{
               position: "absolute",
               top: "10px",
               left: "10px",
               right: "10px",
-              background: "var(--warning-50)",
-              border: "1px solid var(--warning-200)",
+              background: "rgba(15, 15, 26, 0.95)",
+              border: "1px solid #FF00FF",
               padding: "1rem",
               borderRadius: "8px",
-              zIndex: 1000
+              zIndex: 1000,
+              boxShadow: "0 0 20px rgba(255, 0, 255, 0.3)"
             }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
                 <span style={{ fontSize: "1.25rem" }}>📍</span>
-                <span style={{ fontWeight: "600", color: "var(--warning-800)" }}>Location Access Needed</span>
+                <span style={{ fontWeight: "600", color: "#FF00FF", textShadow: "0 0 10px rgba(255, 0, 255, 0.5)" }}>Location Access Needed</span>
               </div>
-              <p style={{ fontSize: "0.875rem", color: "var(--warning-700)", marginBottom: "1rem" }}>
+              <p style={{ fontSize: "0.875rem", color: "#9CA3AF", marginBottom: "1rem" }}>
                 To center the map on your location and show nearby tasks, please allow location access.
               </p>
               <button 
                 onClick={getUserLocation}
                 className="btn btn-primary"
-                style={{ fontSize: "0.875rem", padding: "0.5rem 1rem" }}
+                style={{ 
+                  fontSize: "0.875rem", 
+                  padding: "0.5rem 1rem",
+                  background: "linear-gradient(135deg, #FF00FF, #6D28D9)",
+                  border: "none",
+                  borderRadius: "0.5rem",
+                  color: "white",
+                  cursor: "pointer",
+                  boxShadow: "0 0 15px rgba(255, 0, 255, 0.4)"
+                }}
               >
                 📍 Allow Location Access
               </button>
@@ -373,44 +388,48 @@ export default function GoogleMapView() {
 
           {/* API Key Missing Message */}
           {!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && !mapError && (
-        <div className="card fade-in" style={{
+        <div className="cyber-card fade-in" style={{
           position: "absolute",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           textAlign: "center",
           maxWidth: "500px",
-          background: "var(--card)",
-          border: "2px solid var(--primary-200)"
+          background: "rgba(15, 15, 26, 0.95)",
+          border: "2px solid #00FFFF",
+          boxShadow: "0 0 30px rgba(0, 255, 255, 0.4)"
         }}>
           <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🗺️</div>
           <h3 style={{
-            color: "var(--primary-700)",
+            color: "#00FFFF",
             marginBottom: "1rem",
-            fontSize: "1.5rem"
+            fontSize: "1.5rem",
+            textShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
           }}>
             Google Maps Setup Required
           </h3>
-          <p style={{ marginBottom: "1.5rem", color: "var(--muted)" }}>
+          <p style={{ marginBottom: "1.5rem", color: "#9CA3AF" }}>
             To see the interactive map, you need to add your Google Maps API key:
           </p>
-          <ol style={{ textAlign: "left", marginBottom: "1.5rem", color: "var(--muted)" }}>
-            <li>Get API key from <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style={{ color: "var(--primary-600)" }}>Google Cloud Console</a></li>
+          <ol style={{ textAlign: "left", marginBottom: "1.5rem", color: "#9CA3AF" }}>
+            <li>Get API key from <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style={{ color: "#00FFFF", textShadow: "0 0 5px rgba(0, 255, 255, 0.5)" }}>Google Cloud Console</a></li>
             <li>Add to your <code>.env.local</code> file:</li>
           </ol>
           <code style={{
-            background: "var(--gray-100)",
+            background: "#374151",
             padding: "1rem",
             borderRadius: "0.5rem",
             display: "block",
             marginBottom: "1.5rem",
-            color: "var(--gray-800)",
-            fontSize: "0.875rem"
+            color: "#00FFFF",
+            fontSize: "0.875rem",
+            border: "1px solid #00FFFF",
+            boxShadow: "0 0 10px rgba(0, 255, 255, 0.3)"
           }}>
             NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_key_here
           </code>
-          <p style={{ fontSize: "0.875rem", color: "var(--muted)" }}>
-            Or use the <a href="/admin" style={{ color: "var(--primary-600)" }}>Admin Panel</a> to manage tasks without the map.
+          <p style={{ fontSize: "0.875rem", color: "#9CA3AF" }}>
+            Or use the <a href="/admin" style={{ color: "#00FFFF", textShadow: "0 0 5px rgba(0, 255, 255, 0.5)" }}>Admin Panel</a> to manage tasks without the map.
           </p>
         </div>
       )}
@@ -419,27 +438,37 @@ export default function GoogleMapView() {
 
       {/* No Tasks Message */}
       {process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && tasks.length === 0 && (
-        <div className="card fade-in" style={{
+        <div className="cyber-card fade-in" style={{
           position: "absolute",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
           textAlign: "center",
-          background: "var(--card)",
-          border: "2px solid var(--warning-200)"
+          background: "rgba(15, 15, 26, 0.95)",
+          border: "2px solid #FF00FF",
+          boxShadow: "0 0 30px rgba(255, 0, 255, 0.4)"
         }}>
           <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>📋</div>
           <h3 style={{
-            color: "var(--warning-700)",
+            color: "#FF00FF",
             marginBottom: "1rem",
-            fontSize: "1.5rem"
+            fontSize: "1.5rem",
+            textShadow: "0 0 10px rgba(255, 0, 255, 0.5)"
           }}>
             No Tasks Available
           </h3>
-          <p style={{ marginBottom: "1.5rem", color: "var(--muted)" }}>
+          <p style={{ marginBottom: "1.5rem", color: "#9CA3AF" }}>
             Get started by adding some repair tasks to the map.
           </p>
-          <a href="/admin" className="btn btn-primary">
+          <a href="/admin" className="btn btn-primary" style={{
+            background: "linear-gradient(135deg, #FF00FF, #6D28D9)",
+            border: "none",
+            borderRadius: "0.5rem",
+            padding: "0.75rem 1.5rem",
+            color: "white",
+            textDecoration: "none",
+            boxShadow: "0 0 15px rgba(255, 0, 255, 0.4)"
+          }}>
             🔧 Add Tasks
           </a>
         </div>
