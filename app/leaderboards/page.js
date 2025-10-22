@@ -70,14 +70,26 @@ export default function Leaderboards() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-cyber-primary cyber-text-glow">Loading...</div>
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="text-2xl font-bold text-primary animate-pulse-glow"
+        >
+          Loading...
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-cyber-bg p-8">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="min-h-screen bg-[#0f0f1a] text-white px-4 py-8"
+    >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div 
@@ -87,19 +99,21 @@ export default function Leaderboards() {
           className="flex justify-between items-center mb-8 flex-wrap gap-4"
         >
           <div>
-            <h1 className="text-5xl font-bold text-cyber-primary cyber-text-glow mb-2">
-              Hall of Heroes
+            <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#00FFFF] via-[#FF00FF] to-[#6D28D9] mb-2">
+              🏆 Hall of Heroes
             </h1>
-            <p className="text-cyber-text-muted text-lg">
+            <p className="text-text-secondary text-lg">
               Top contributors and gamers making a difference
             </p>
           </div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link 
-              href="/" 
-              className="px-6 py-3 bg-gradient-to-r from-cyber-primary to-cyber-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-cyber-primary/25 flex items-center gap-2"
-            >
-              ← Back to Map
+            <Link href="/">
+              <div className="px-6 py-3 bg-gradient-to-r from-primary to-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg flex items-center gap-2" style={{
+                boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)",
+                textShadow: "0 0 5px rgba(255, 255, 255, 0.5)"
+              }}>
+                🗺️ Back to Map
+              </div>
             </Link>
           </motion.div>
         </motion.div>
@@ -108,72 +122,59 @@ export default function Leaderboards() {
         {/* Leaderboard Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Global Leaderboard */}
-          <motion.div 
+          <motion.div
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="cyber-card rounded-xl p-6"
+            className="bg-[#181820]/70 backdrop-blur-xl border border-[#00FFFF]/20 rounded-2xl shadow-lg p-6"
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="text-3xl">🏆</div>
               <div>
-                <h3 className="text-2xl font-bold text-cyber-primary cyber-text-glow mb-1">
+                <h3 className="text-2xl font-bold text-primary mb-1" style={{
+                  textShadow: "0 0 15px rgba(0, 255, 255, 0.5)"
+                }}>
                   Global Champions
                 </h3>
-                <p className="text-cyber-text-muted text-sm">
+                <p className="text-text-secondary text-sm">
                   Top contributors by total earned
                 </p>
               </div>
             </div>
           
           {globalLeaders.length === 0 ? (
-            <div style={{ 
-              textAlign: "center", 
-              padding: "2rem", 
-              color: "var(--muted)" 
-            }}>
-              <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>👥</div>
-              <p>No players yet</p>
-              <p style={{ fontSize: "0.875rem" }}>Be the first to contribute!</p>
+            <div className="text-center py-8 text-text-secondary">
+              <div className="text-4xl mb-4">👥</div>
+              <p className="text-lg mb-2">No players yet</p>
+              <p className="text-sm">Be the first to contribute!</p>
             </div>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+            <div className="flex flex-col gap-3">
               {globalLeaders.map((player, index) => {
                 const isTopThree = index < 3;
                 const rankColors = {
-                  0: { bg: "var(--warning-100)", border: "var(--warning-300)", text: "var(--warning-800)", icon: "🥇" },
-                  1: { bg: "var(--gray-100)", border: "var(--gray-300)", text: "var(--gray-800)", icon: "🥈" },
-                  2: { bg: "var(--orange-100)", border: "var(--orange-300)", text: "var(--orange-800)", icon: "🥉" }
+                  0: { bg: "rgba(255, 215, 0, 0.1)", border: "rgba(255, 215, 0, 0.7)", text: "#FFD700", icon: "🥇" },
+                  1: { bg: "rgba(192, 192, 192, 0.1)", border: "rgba(192, 192, 192, 0.7)", text: "#C0C0C0", icon: "🥈" },
+                  2: { bg: "rgba(205, 127, 50, 0.1)", border: "rgba(205, 127, 50, 0.7)", text: "#CD7F32", icon: "🥉" }
                 };
-                const rankStyle = isTopThree ? rankColors[index] : { 
-                  bg: "var(--gray-50)", 
-                  border: "var(--border)", 
-                  text: "var(--foreground)",
+                const rankStyle = isTopThree ? rankColors[index] : {
+                  bg: "rgba(55, 65, 81, 0.5)",
+                  border: "rgba(55, 65, 81, 0.7)",
+                  text: "#E5E7EB",
                   icon: `#${index + 1}`
                 };
                 
                 return (
-                  <div
+                  <motion.div
                     key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className={`p-4 flex items-center justify-between rounded-2xl border-2 transition-all duration-200 hover:scale-105`}
                     style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "1rem",
-                      padding: isTopThree ? "1rem" : "0.75rem",
                       background: rankStyle.bg,
-                      border: `2px solid ${rankStyle.border}`,
-                      borderRadius: "0.75rem",
-                      transition: "all 0.2s ease",
-                      transform: isTopThree ? "scale(1.02)" : "scale(1)",
-                      boxShadow: isTopThree ? "var(--shadow-md)" : "var(--shadow-sm)"
-                    }}
-                    onMouseEnter={(e) => {
-                      e.target.style.transform = "scale(1.02)";
-                      e.target.style.boxShadow = "var(--shadow-lg)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.target.style.transform = isTopThree ? "scale(1.02)" : "scale(1)";
-                      e.target.style.boxShadow = isTopThree ? "var(--shadow-md)" : "var(--shadow-sm)";
+                      borderColor: rankStyle.border,
+                      boxShadow: isTopThree ? `0 0 20px ${rankStyle.border}60` : "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
                     }}
                   >
                     <div style={{
@@ -226,7 +227,7 @@ export default function Leaderboards() {
               })}
             </div>
           )}
-          </motion.div>
+        </motion.div>
 
           {/* Task Leaderboard */}
         <div className="card fade-in" style={{ 
