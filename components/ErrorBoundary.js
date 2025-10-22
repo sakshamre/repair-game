@@ -45,11 +45,30 @@ class ErrorBoundary extends Component {
           <div style={{ display: 'flex', gap: '1rem' }}>
             <button 
               onClick={() => window.location.reload()}
-              className="btn btn-primary"
+              style={{
+                background: '#00FFFF',
+                color: 'white',
+                border: 'none',
+                borderRadius: '0.5rem',
+                padding: '0.75rem 1.5rem',
+                cursor: 'pointer',
+                marginRight: '1rem'
+              }}
             >
               🔄 Refresh Page
             </button>
-            <a href="/" className="btn btn-secondary">
+            <a 
+              href="/" 
+              style={{
+                background: '#374151',
+                color: 'white',
+                border: 'none',
+                borderRadius: '0.5rem',
+                padding: '0.75rem 1.5rem',
+                textDecoration: 'none',
+                cursor: 'pointer'
+              }}
+            >
               🏠 Go Home
             </a>
           </div>

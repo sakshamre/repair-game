@@ -347,7 +347,7 @@ export default function GoogleMapView() {
         <div className="absolute top-4 right-4 z-10">
           <a 
             href="/admin" 
-            className="px-6 py-3 bg-gradient-to-r from-cyber-primary to-cyber-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-cyber-primary/25 flex items-center gap-2"
+            className="px-6 py-3 bg-gradient-to-r from-primary to-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-glow-magenta flex items-center gap-2"
             style={{
               boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)",
               textShadow: "0 0 5px rgba(255, 255, 255, 0.5)"
@@ -363,7 +363,7 @@ export default function GoogleMapView() {
 
           {/* Location Permission Request */}
           {locationPermission === 'denied' && (
-            <div className="cyber-card fade-in" style={{
+            <div className="bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl shadow-lg shadow-black/20 fade-in" style={{
               position: "absolute",
               top: "10px",
               left: "10px",
@@ -403,7 +403,7 @@ export default function GoogleMapView() {
 
           {/* API Key Missing Message */}
           {!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && !mapError && (
-        <div className="cyber-card fade-in" style={{
+        <div className="bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl shadow-lg shadow-black/20 fade-in" style={{
           position: "absolute",
           top: "50%",
           left: "50%",
@@ -453,7 +453,7 @@ export default function GoogleMapView() {
 
       {/* No Tasks Message */}
       {process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY && tasks.length === 0 && (
-        <div className="cyber-card fade-in" style={{
+        <div className="bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl shadow-lg shadow-black/20 fade-in" style={{
           position: "absolute",
           top: "50%",
           left: "50%",

@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#2563eb" />
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="font-cyber bg-cyber-bg text-cyber-text">
+                  <body>
         <ErrorBoundary>
           {children}
         </ErrorBoundary>

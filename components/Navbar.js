@@ -5,29 +5,27 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { supabase } from "../lib/supabaseClient";
 
-// NavLink Component
-function NavLink({ href, label, icon, isActive = false }) {
-  return (
-    <Link href={href}>
-      <motion.div
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className={`px-4 py-2 rounded-lg transition-all duration-200 ${
-          isActive 
-            ? 'text-cyber-primary cyber-text-glow border-b-2 border-cyber-primary' 
-            : 'text-cyber-text-muted hover:text-cyber-primary hover:bg-cyber-bg/50'
-        }`}
-      >
-        <span className="flex items-center gap-2 text-sm font-medium">
-          <span>{icon}</span>
-          <span>{label}</span>
-        </span>
-      </motion.div>
-    </Link>
-  );
-}
+const CoinIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="8"></circle><line x1="3" y1="12" x2="21" y2="12"></line><line x1="12" y1="3" x2="12" y2="21"></line>
+  </svg>
+);
+
+const MenuIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+);
+
+const navLinks = [
+  { path: '/', name: 'Map' },
+  { path: '/leaderboards', name: 'Leaderboard' },
+  { path: '/games', name: 'Games' },
+  { path: '/admin', name: 'Admin' },
+];
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
   const [coins, setCoins] = useState(0);
   const [username, setUsername] = useState(null);
 
@@ -57,55 +55,65 @@ export default function Navbar() {
   }
 
   return (
-    <motion.nav 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 bg-cyber-bg/95 backdrop-blur-md border-b border-cyber-primary/20 px-8 py-4"
-    >
-      <div className="flex items-center justify-between">
-        {/* SCAYN Brand */}
-        <motion.div 
-          whileHover={{ scale: 1.05 }}
-          className="flex items-center gap-3"
-        >
-          <div className="text-3xl font-bold text-cyber-primary cyber-text-glow">
+    <header className="fixed top-0 left-0 right-0 z-40 bg-surface/80 backdrop-blur-lg border-b border-primary/20 shadow-lg shadow-black/20">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-20">
+          <Link href="/" className="text-3xl font-bold text-primary animate-pulse-glow">
             SCAYN
-          </div>
-        </motion.div>
-      
-        {/* Navigation and User Info */}
-        <div className="flex items-center gap-6">
-          {/* Coins Display */}
-          <motion.div 
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-3 px-4 py-2 rounded-full cyber-card border border-cyber-primary/30"
-          >
-            <span className="text-xl">💰</span>
-            <span className="font-semibold text-cyber-primary">{coins}</span>
-          </motion.div>
-        
-          {/* Navigation Links */}
-          <div className="flex items-center gap-3">
-            <NavLink href="/" label="Map" icon="🗺️" />
-            <NavLink href="/leaderboards" label="Leaderboard" icon="🏆" />
-            <NavLink href="/games" label="Games" icon="🎮" />
-            <NavLink href="/admin" label="Admin" icon="🔧" />
-          </div>
+          </Link>
 
-          {/* Profile/Logout */}
-          {username && (
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={signOut}
-              className="px-4 py-2 rounded-lg text-sm font-medium text-cyber-text-muted hover:text-cyber-primary hover:bg-cyber-bg/50 transition-all duration-200 border border-cyber-border/50 hover:border-cyber-primary/50"
-            >
-              Logout
-            </motion.button>
-          )}
+          <nav className="hidden md:flex items-center space-x-2">
+            {navLinks.map((link) => (
+              <Link 
+                key={link.path} 
+                href={link.path} 
+                className="relative px-3 py-2 text-lg font-medium transition-colors duration-300 text-text-secondary hover:text-primary"
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center space-x-4">
+            <div className="hidden sm:flex items-center space-x-2 bg-background/50 border border-accent/30 rounded-full px-4 py-1">
+              <span className="text-accent font-bold">{coins}</span>
+              <CoinIcon />
+            </div>
+            <div className="md:hidden">
+              <button onClick={() => setIsOpen(!isOpen)} className="text-text-primary">
+                <MenuIcon />
+              </button>
+            </div>
+            {username && (
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={signOut}
+                className="px-4 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-primary hover:bg-surface/50 transition-all duration-200 border border-primary/30 hover:border-primary/50"
+              >
+                Logout
+              </motion.button>
+            )}
+          </div>
         </div>
       </div>
-    </motion.nav>
+
+      {isOpen && (
+        <div className="md:hidden pb-4">
+          <nav className="flex flex-col items-center space-y-2">
+            {navLinks.map((link) => (
+              <Link 
+                key={link.path} 
+                href={link.path} 
+                className="relative px-3 py-2 text-lg font-medium transition-colors duration-300 text-text-secondary hover:text-primary"
+                onClick={() => setIsOpen(false)}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
+    </header>
   );
 }
