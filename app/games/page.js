@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import Button from "../../components/ui/Button";
+import Card from "../../components/ui/Card";
 
 export default function GamesMenu() {
   const games = [
@@ -45,8 +47,13 @@ export default function GamesMenu() {
   ];
 
   return (
-    <div className="min-h-screen bg-cyber-bg p-8">
-      <div className="max-w-6xl mx-auto">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="min-h-screen bg-[#0f0f1a] text-white flex flex-col items-center justify-center gap-6 p-8"
+    >
+      <div className="max-w-6xl mx-auto w-full">
         {/* Header */}
         <motion.div
           initial={{ y: -50, opacity: 0 }}
@@ -55,24 +62,23 @@ export default function GamesMenu() {
           className="flex justify-between items-center mb-8 flex-wrap gap-4"
         >
           <div>
-            <h1 className="text-5xl font-bold text-cyber-primary cyber-text-glow mb-2">
+            <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#00FFFF] via-[#FF00FF] to-[#6D28D9] mb-2">
               🎮 Game Center
             </h1>
-            <p className="text-cyber-text-muted text-lg">
+            <p className="text-text-secondary text-lg">
               Play games to earn coins and contribute to community repairs!
             </p>
           </div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              href="/"
-              className="px-6 py-3 bg-gradient-to-r from-cyber-primary to-cyber-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-cyber-primary/25 flex items-center gap-2"
-            >
-              ← Back to Map
+            <Link href="/">
+              <Button className="flex items-center gap-2">
+                🗺️ Back to Map
+              </Button>
             </Link>
           </motion.div>
         </motion.div>
 
-        {/* Games Grid - 2x2 Layout */}
+        {/* Games Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {games.map((game, index) => (
             <motion.div
@@ -80,42 +86,45 @@ export default function GamesMenu() {
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group"
             >
               {game.disabled ? (
-                <div className="cyber-card p-8 rounded-xl border border-cyber-border/50 text-center cursor-not-allowed opacity-60">
+                <Card className="p-8 text-center cursor-not-allowed opacity-60">
                   <div className="text-6xl mb-4 opacity-50">{game.icon}</div>
-                  <h3 className="text-2xl font-bold text-cyber-text-muted mb-3">
+                  <h3 className="text-2xl font-bold text-text-secondary mb-3">
                     {game.title}
                   </h3>
-                  <p className="text-cyber-text-muted mb-6">
+                  <p className="text-text-secondary mb-6">
                     {game.description}
                   </p>
-                  <div className="flex items-center justify-center gap-2 text-cyber-text-muted">
+                  <div className="flex items-center justify-center gap-2 text-text-secondary">
                     <span>💰</span>
                     <span className="font-semibold">{game.reward}</span>
                   </div>
-                </div>
+                </Card>
               ) : (
                 <Link href={game.href} className="block">
                   <motion.div
                     whileHover={{ scale: 1.05, y: -5 }}
                     whileTap={{ scale: 0.95 }}
-                    className="cyber-card p-8 rounded-xl border border-cyber-primary/30 text-center cursor-pointer transition-all duration-300 hover:border-cyber-primary hover:shadow-lg hover:shadow-cyber-primary/20 group-hover:cyber-glow"
                   >
-                    <div className="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                      {game.icon}
-                    </div>
-                    <h3 className="text-2xl font-bold text-cyber-primary mb-3 group-hover:text-cyber-accent transition-colors duration-300">
-                      {game.title}
-                    </h3>
-                    <p className="text-cyber-text-muted mb-6">
-                      {game.description}
-                    </p>
-                    <div className="flex items-center justify-center gap-2 text-cyber-accent">
-                      <span>💰</span>
-                      <span className="font-semibold">{game.reward}</span>
-                    </div>
+                    <Card className="p-8 text-center cursor-pointer transition-all duration-300 hover:border-primary hover:shadow-lg" style={{
+                      borderColor: "rgba(0, 255, 255, 0.3)",
+                      boxShadow: "0 0 20px rgba(0, 255, 255, 0.2)"
+                    }}>
+                      <div className="text-6xl mb-4 hover:scale-110 transition-transform duration-300">
+                        {game.icon}
+                      </div>
+                      <h3 className="text-2xl font-bold text-primary mb-3 hover:text-accent transition-colors duration-300">
+                        {game.title}
+                      </h3>
+                      <p className="text-text-secondary mb-6">
+                        {game.description}
+                      </p>
+                      <div className="flex items-center justify-center gap-2 text-accent">
+                        <span>💰</span>
+                        <span className="font-semibold">{game.reward}</span>
+                      </div>
+                    </Card>
                   </motion.div>
                 </Link>
               )}
@@ -130,16 +139,16 @@ export default function GamesMenu() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-12 text-center"
         >
-          <div className="cyber-card p-6 rounded-xl border border-cyber-accent/30">
-            <h3 className="text-xl font-bold text-cyber-accent mb-2">
+          <Card className="p-6">
+            <h3 className="text-xl font-bold text-accent mb-2">
               🏆 Earn While You Play
             </h3>
-            <p className="text-cyber-text-muted">
+            <p className="text-text-secondary">
               Every game completed contributes to real community repairs and earns you rewards!
             </p>
-          </div>
+          </Card>
         </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }

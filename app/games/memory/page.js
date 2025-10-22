@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "../../../lib/supabaseClient";
 import Link from "next/link";
+import Button from "../../../components/ui/Button";
+import Card from "../../../components/ui/Card";
 
 export default function MemoryGame() {
   const [cards, setCards] = useState([]);
@@ -40,8 +42,13 @@ export default function MemoryGame() {
   }
 
   return (
-    <div className="min-h-screen bg-cyber-bg p-8">
-      <div className="max-w-4xl mx-auto">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="min-h-screen bg-[#0f0f1a] text-white flex flex-col items-center justify-center p-8"
+    >
+      <div className="max-w-4xl mx-auto w-full">
         {/* Header */}
         <motion.div
           initial={{ y: -50, opacity: 0 }}
@@ -50,19 +57,18 @@ export default function MemoryGame() {
           className="flex justify-between items-center mb-8 flex-wrap gap-4"
         >
           <div>
-            <h1 className="text-5xl font-bold text-cyber-primary cyber-text-glow mb-2">
+            <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#00FFFF] via-[#FF00FF] to-[#6D28D9] mb-2">
               🧠 Memory Game
             </h1>
-            <p className="text-cyber-text-muted text-lg">
+            <p className="text-text-secondary text-lg">
               Match 3 pairs to win 10 coins!
             </p>
           </div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              href="/games"
-              className="px-6 py-3 bg-gradient-to-r from-cyber-primary to-cyber-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-cyber-primary/25 flex items-center gap-2"
-            >
-              ← Back to Games
+            <Link href="/games">
+              <Button className="flex items-center gap-2">
+                🕹️ Back to Games
+              </Button>
             </Link>
           </motion.div>
         </motion.div>
@@ -72,53 +78,78 @@ export default function MemoryGame() {
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="cyber-card p-12 rounded-xl border border-cyber-primary/30 text-center"
         >
-          <h2 className="text-3xl font-bold text-cyber-accent mb-8">
-            Memory Match — 3 pairs
-          </h2>
-          
-          <div className="grid grid-cols-3 gap-6 max-w-md mx-auto">
-            {cards.map((c, i) => (
-              <motion.div
-                key={i}
-                onClick={() => flip(i)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`h-20 flex items-center justify-center text-3xl font-bold rounded-xl cursor-pointer transition-all duration-200 ${
-                  matched.includes(i)
-                    ? 'bg-green-500 text-white cursor-not-allowed'
-                    : flipped.includes(i)
-                    ? 'bg-gradient-to-r from-cyber-primary to-cyber-accent text-white'
-                    : 'bg-gradient-to-r from-cyber-accent-2 to-purple-600 text-white hover:shadow-lg'
-                }`}
-                style={{
-                  boxShadow: matched.includes(i) 
-                    ? 'none' 
-                    : flipped.includes(i)
-                    ? '0 0 20px rgba(0, 255, 255, 0.4)'
-                    : '0 0 15px rgba(109, 40, 217, 0.4)'
-                }}
-              >
-                {flipped.includes(i) || matched.includes(i) ? c : "?"}
-              </motion.div>
-            ))}
-          </div>
-          
+          <Card className="p-12 text-center">
+            <h2 className="text-3xl font-bold text-accent mb-8">
+              Memory Match — 3 pairs
+            </h2>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-md mx-auto">
+              {cards.map((c, i) => (
+                <motion.div
+                  key={i}
+                  onClick={() => flip(i)}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`h-20 flex items-center justify-center text-3xl font-bold rounded-xl cursor-pointer transition-all duration-200 border-2 ${
+                    matched.includes(i)
+                      ? 'bg-green-500/20 border-green-500 text-white cursor-not-allowed'
+                      : flipped.includes(i)
+                      ? 'bg-primary/20 border-primary text-white'
+                      : 'bg-accent/20 border-accent text-white hover:border-primary hover:bg-primary/10'
+                  }`}
+                  style={{
+                    boxShadow: matched.includes(i)
+                      ? '0 0 15px rgba(0, 255, 0, 0.4)'
+                      : flipped.includes(i)
+                      ? '0 0 20px rgba(0, 255, 255, 0.4)'
+                      : '0 0 10px rgba(255, 0, 255, 0.3)'
+                  }}
+                  animate={matched.includes(i) ? {
+                    scale: [1, 1.2, 1],
+                    rotateY: [0, 360]
+                  } : {}}
+                  transition={{ duration: 0.5 }}
+                >
+                  {flipped.includes(i) || matched.includes(i) ? c : "?"}
+                </motion.div>
+              ))}
+            </div>
+          </Card>
+        </motion.div>
+
+        <AnimatePresence>
           {matched.length === cards.length && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.8 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-8 p-4 bg-gradient-to-r from-green-500/20 to-green-600/20 border border-green-500 rounded-lg"
+              className="mt-8"
             >
-              <p className="text-green-400 text-xl font-semibold">
-                🏆 You matched all pairs! +10 coins earned!
-              </p>
+              <Card className="p-6 text-center border-2" style={{
+                borderColor: "#00FF00",
+                background: "rgba(0, 255, 0, 0.1)",
+                boxShadow: "0 0 20px rgba(0, 255, 0, 0.4)"
+              }}>
+                <motion.div
+                  animate={{
+                    scale: [1, 1.2, 1],
+                    rotate: [0, 10, -10, 0]
+                  }}
+                  transition={{ duration: 0.8, repeat: 2 }}
+                  className="text-4xl mb-4"
+                >
+                  🎉
+                </motion.div>
+                <p className="text-green-400 text-xl font-semibold">
+                  🏆 You matched all pairs! +10 coins earned!
+                </p>
+              </Card>
             </motion.div>
           )}
-        </motion.div>
+        </AnimatePresence>
       </div>
-    </div>
+    </motion.div>
   );
 }
