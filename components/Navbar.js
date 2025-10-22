@@ -80,16 +80,25 @@ export default function Navbar() {
               <CoinIcon />
             </div>
             <div className="md:hidden">
-              <button onClick={() => setIsOpen(!isOpen)} className="text-text-primary">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setIsOpen(!isOpen)}
+                className="p-2 text-text-primary rounded-lg hover:bg-surface/50 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                aria-label="Toggle mobile menu"
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
+              >
                 <MenuIcon />
-              </button>
+              </motion.button>
             </div>
             {username && (
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={signOut}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-primary hover:bg-surface/50 transition-all duration-200 border border-primary/30 hover:border-primary/50"
+                className="px-4 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-primary hover:bg-surface/50 transition-all duration-200 border border-primary/30 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                aria-label={`Sign out as ${username}`}
               >
                 Logout
               </motion.button>
@@ -99,20 +108,37 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden pb-4">
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3 }}
+          className="md:hidden pb-4"
+          id="mobile-menu"
+          role="menu"
+          aria-label="Mobile navigation menu"
+        >
           <nav className="flex flex-col items-center space-y-2">
             {navLinks.map((link) => (
-              <Link 
-                key={link.path} 
-                href={link.path} 
-                className="relative px-3 py-2 text-lg font-medium transition-colors duration-300 text-text-secondary hover:text-primary"
-                onClick={() => setIsOpen(false)}
+              <motion.div
+                key={link.path}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.1 }}
               >
-                {link.name}
-              </Link>
+                <Link
+                  href={link.path}
+                  className="relative px-4 py-3 text-lg font-medium transition-colors duration-300 text-text-secondary hover:text-primary rounded-lg hover:bg-surface/50 w-full text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  onClick={() => setIsOpen(false)}
+                  role="menuitem"
+                  tabIndex={0}
+                >
+                  {link.name}
+                </Link>
+              </motion.div>
             ))}
           </nav>
-        </div>
+        </motion.div>
       )}
     </header>
   );

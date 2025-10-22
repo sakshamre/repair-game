@@ -1,6 +1,42 @@
-/* Minimal CSS for now */
+/* Cyber-Neon Theme Global Styles */
 body {
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  font-family: 'Outfit', 'Rubik', sans-serif;
+  background: #0f0f1a;
+  color: #e5e7eb;
+}
+
+/* Accessibility: Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Focus Styles for Accessibility */
+.focus-visible\:ring-2:focus-visible {
+  outline: none;
+  ring: 2px solid #00FFFF;
+  ring-offset: 2px;
+  ring-offset-color: #0f0f1a;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #181820;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00FFFF;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF00FF;
 }

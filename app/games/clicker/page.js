@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "../../../lib/supabaseClient";
 import Link from "next/link";
+import Button from "../../../components/ui/Button";
+import Card from "../../../components/ui/Card";
 
 export default function ClickerGame() {
   const [count, setCount] = useState(0);
@@ -73,31 +75,37 @@ export default function ClickerGame() {
             {done ? "🎉" : "🎯"}
           </motion.div>
           
-          <h2 className="text-6xl font-bold text-cyber-primary cyber-text-glow mb-6">
+          <h2
+            className="text-6xl font-bold text-primary mb-6"
+            style={{ textShadow: "0 0 20px rgba(0, 255, 255, 0.5)" }}
+            aria-live="polite"
+            aria-label={`Click count: ${count} out of 20`}
+          >
             {count} / 20
           </h2>
-          
-          <p className="text-2xl text-cyber-text-muted mb-8">
+
+          <p className="text-2xl text-text-secondary mb-8" aria-live="polite">
             {done ? "🎉 Congratulations! You earned 10 coins!" : "Click the button below to start earning!"}
           </p>
           
-          <motion.button
+          <motion.div
             whileHover={{ scale: done ? 1 : 1.05 }}
             whileTap={{ scale: done ? 1 : 0.95 }}
-            onClick={clickMe}
-            disabled={done}
-            className={`px-12 py-6 text-2xl font-bold rounded-xl transition-all duration-200 ${
-              done 
-                ? 'bg-green-500 text-white cursor-not-allowed opacity-70' 
-                : 'bg-gradient-to-r from-cyber-primary to-cyber-accent text-white hover:shadow-lg hover:shadow-cyber-primary/25'
-            }`}
-            style={{
-              boxShadow: done ? 'none' : '0 0 20px rgba(0, 255, 255, 0.4)',
-              textShadow: done ? 'none' : '0 0 10px rgba(255, 255, 255, 0.5)'
-            }}
           >
-            {done ? "✅ Completed!" : "🎯 Click Me!"}
-          </motion.button>
+            <Button
+              onClick={clickMe}
+              disabled={done}
+              size="lg"
+              className={`text-2xl font-bold px-12 py-6 ${
+                done
+                  ? 'opacity-70 cursor-not-allowed'
+                  : ''
+              }`}
+              aria-label={done ? "Game completed" : `Click to progress (${count}/20)`}
+            >
+              {done ? "✅ Completed!" : "🎯 Click Me!"}
+            </Button>
+          </motion.div>
           
           {done && (
             <motion.div

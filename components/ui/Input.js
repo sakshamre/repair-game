@@ -31,9 +31,9 @@ const Input = ({
         onChange={onChange}
         required={required}
         className={`
-          w-full px-4 py-3 bg-background border border-primary/30 rounded-lg 
+          w-full px-4 py-3 bg-background border border-primary/30 rounded-lg
           text-text-primary placeholder-text-secondary
-          focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20
+          focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
           transition-all duration-200
           ${className}
         `}

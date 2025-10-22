@@ -10,7 +10,7 @@ const Button = ({
   type = 'button',
   ...props 
 }) => {
-  const baseClasses = "px-6 py-2 font-bold rounded-full text-text-primary transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseClasses = "px-6 py-2 font-bold rounded-full text-text-primary transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] min-w-[44px] flex items-center justify-center";
   
   const variantClasses = {
     primary: 'bg-gradient-to-r from-primary to-accent hover:shadow-glow-magenta disabled:hover:shadow-none',

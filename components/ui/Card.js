@@ -8,9 +8,10 @@ const Card = ({
   ...props 
 }) => {
   const cardClasses = `
-    bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl 
+    bg-surface/50 backdrop-blur-lg border border-primary/20 rounded-2xl
     shadow-lg shadow-black/20 transition-all duration-300
     hover:border-primary/50 hover:shadow-glow-cyan
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
     ${className}
   `;
 
