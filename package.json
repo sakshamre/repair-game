@@ -5,15 +5,30 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "next lint",
+    "test": "node scripts/quick-test.js",
+    "test:quick": "node scripts/quick-test.js",
+    "test:all": "node scripts/test-and-fix.js",
+    "test:run": "node scripts/run-tests.js",
+    "fix:admin": "node scripts/fix-admin-syntax.js",
+    "fix:profile": "node scripts/fix-profile-loading.js",
+    "fix:all": "node scripts/test-and-fix.js"
   },
   "dependencies": {
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "next": "15.5.4"
+    "@googlemaps/js-api-loader": "^1.16.6",
+    "@supabase/supabase-js": "^2.39.3",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.19",
+    "framer-motion": "^12.23.24",
+    "next": "15.5.4",
+    "react": "^18",
+    "react-dom": "^18",
+    "tailwindcss": "^4.1.15"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4"
+    "dotenv": "^16.3.1",
+    "eslint": "^8",
+    "eslint-config-next": "15.5.4"
   }
 }
