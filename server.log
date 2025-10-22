@@ -52,3 +52,4 @@ Require stack:
 Import trace for requested module:
 ./app/globals.css.webpack[javascript/auto]!=!./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./app/globals.css
 ./app/globals.css
+ ✓ Compiled /_error in 296ms (486 modules)
