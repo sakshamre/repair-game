@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { supabase } from "../../lib/supabaseClient";
 import Link from "next/link";
 
@@ -68,105 +69,62 @@ export default function Leaderboards() {
   }
 
   if (loading) {
-    return <div style={{ padding: 20 }}>Loading...</div>;
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-cyber-primary cyber-text-glow">Loading...</div>
+      </div>
+    );
   }
 
   return (
-    <div style={{ 
-      padding: "2rem", 
-      maxWidth: "1200px", 
-      margin: "0 auto",
-      background: "var(--background)",
-      minHeight: "100vh"
-    }}>
-      <div style={{ 
-        display: "flex", 
-        justifyContent: "space-between", 
-        alignItems: "center", 
-        marginBottom: "2rem",
-        flexWrap: "wrap",
-        gap: "1rem"
-      }}>
-        <div>
-          <h1 style={{
-            fontSize: "2.5rem",
-            fontWeight: "700",
-            color: "var(--foreground)",
-            marginBottom: "0.5rem",
-            background: "linear-gradient(135deg, var(--primary-600), var(--primary-700))",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent"
-          }}>
-            🏆 Leaderboards
-          </h1>
-          <p style={{ 
-            color: "var(--muted)", 
-            fontSize: "1.125rem",
-            margin: 0
-          }}>
-            Top contributors and community champions
-          </p>
-        </div>
-        <Link 
-          href="/" 
-          style={{ 
-            padding: "0.75rem 1.5rem", 
-            background: "var(--primary-600)", 
-            color: "white", 
-            textDecoration: "none", 
-            borderRadius: "0.5rem",
-            fontWeight: "600",
-            transition: "all 0.2s ease",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.5rem"
-          }}
-          onMouseEnter={(e) => e.target.style.background = "var(--primary-700)"}
-          onMouseLeave={(e) => e.target.style.background = "var(--primary-600)"}
+    <div className="min-h-screen bg-cyber-bg p-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <motion.div 
+          initial={{ y: -50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="flex justify-between items-center mb-8 flex-wrap gap-4"
         >
-          ← Back to Map
-        </Link>
+          <div>
+            <h1 className="text-5xl font-bold text-cyber-primary cyber-text-glow mb-2">
+              Hall of Heroes
+            </h1>
+            <p className="text-cyber-text-muted text-lg">
+              Top contributors and gamers making a difference
+            </p>
+          </div>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link 
+              href="/" 
+              className="px-6 py-3 bg-gradient-to-r from-cyber-primary to-cyber-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-cyber-primary/25 flex items-center gap-2"
+            >
+              ← Back to Map
+            </Link>
+          </motion.div>
+        </motion.div>
       </div>
 
-      <div style={{ 
-        display: "grid", 
-        gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))", 
-        gap: "2rem",
-        marginBottom: "2rem"
-      }}>
-        {/* Global Leaderboard */}
-        <div className="card fade-in" style={{ 
-          background: "var(--card)",
-          border: "1px solid var(--border)",
-          borderRadius: "1rem",
-          padding: "1.5rem",
-          boxShadow: "var(--shadow-sm)"
-        }}>
-          <div style={{ 
-            display: "flex", 
-            alignItems: "center", 
-            gap: "0.75rem", 
-            marginBottom: "1.5rem" 
-          }}>
-            <div style={{ fontSize: "2rem" }}>🏆</div>
-            <div>
-              <h3 style={{ 
-                margin: 0, 
-                fontSize: "1.5rem", 
-                fontWeight: "700", 
-                color: "var(--foreground)" 
-              }}>
-                Global Champions
-              </h3>
-              <p style={{ 
-                margin: 0, 
-                color: "var(--muted)", 
-                fontSize: "0.875rem" 
-              }}>
-                Top contributors by total earned
-              </p>
+        {/* Leaderboard Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          {/* Global Leaderboard */}
+          <motion.div 
+            initial={{ x: -50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="cyber-card rounded-xl p-6"
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="text-3xl">🏆</div>
+              <div>
+                <h3 className="text-2xl font-bold text-cyber-primary cyber-text-glow mb-1">
+                  Global Champions
+                </h3>
+                <p className="text-cyber-text-muted text-sm">
+                  Top contributors by total earned
+                </p>
+              </div>
             </div>
-          </div>
           
           {globalLeaders.length === 0 ? (
             <div style={{ 
