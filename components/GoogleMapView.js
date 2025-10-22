@@ -17,6 +17,7 @@ export default function GoogleMapView() {
   useEffect(() => {
     fetchTasks();
     getUserLocation();
+    initMap(); // Initialize map immediately
     const id = setInterval(fetchTasks, 15000);
     return () => clearInterval(id);
   }, []);
@@ -50,7 +51,7 @@ export default function GoogleMapView() {
   }
 
   useEffect(() => {
-    if (tasks.length > 0 && !map) {
+    if (!map) {
       initMap();
     }
   }, [tasks]);
@@ -339,8 +340,22 @@ export default function GoogleMapView() {
 
   return (
     <>
-      <div className="map-container relative" style={{ height: "80vh" }}>
+      <div className="map-container relative" style={{ height: "calc(100vh - 80px)" }}>
         <div ref={mapRef} style={{ height: "100%", width: "100%" }} />
+        
+        {/* Create Task Button */}
+        <div className="absolute top-4 right-4 z-10">
+          <a 
+            href="/admin" 
+            className="px-6 py-3 bg-gradient-to-r from-cyber-primary to-cyber-accent text-white rounded-lg font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-cyber-primary/25 flex items-center gap-2"
+            style={{
+              boxShadow: "0 0 20px rgba(0, 255, 255, 0.4)",
+              textShadow: "0 0 5px rgba(255, 255, 255, 0.5)"
+            }}
+          >
+            ➕ Create Task
+          </a>
+        </div>
         
         {/* Debug info */}
 
