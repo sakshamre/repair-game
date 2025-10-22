@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function AdminMapView({ onLocationSelect, selectedLocation }) {
+export default function AdminMapView({ onLocationSelect, selectedLocation, centerLocation }) {
   const mapRef = useRef(null);
   const [map, setMap] = useState(null);
   const [marker, setMarker] = useState(null);
@@ -130,12 +130,12 @@ export default function AdminMapView({ onLocationSelect, selectedLocation }) {
         }
       };
 
-      // Use user location if available, otherwise default to Delhi
-      const center = userLocation || { lat: 28.6139, lng: 77.2090 };
+      // Use centerLocation if provided, otherwise user location, otherwise default to Delhi
+      const center = centerLocation || userLocation || { lat: 28.6139, lng: 77.2090 };
       
       const mapInstance = new google.maps.Map(mapRef.current, {
         center: center,
-        zoom: userLocation ? 16 : 15,
+        zoom: centerLocation || userLocation ? 16 : 15,
         styles: [
           {
             featureType: "poi",
