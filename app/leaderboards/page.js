@@ -226,9 +226,9 @@ export default function Leaderboards() {
               })}
             </div>
           )}
-        </div>
+          </motion.div>
 
-        {/* Task Leaderboard */}
+          {/* Task Leaderboard */}
         <div className="card fade-in" style={{ 
           background: "var(--card)",
           border: "1px solid var(--border)",

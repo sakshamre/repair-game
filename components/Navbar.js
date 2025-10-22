@@ -91,6 +91,8 @@ export default function Navbar() {
             <NavLink href="/leaderboards" label="Leaderboard" icon="🏆" />
             <NavLink href="/games" label="Games" icon="🎮" />
             <NavLink href="/admin" label="Admin" icon="🔧" />
+          </div>
+
           {/* Profile/Logout */}
           {username && (
             <motion.button
